@@ -1,23 +1,396 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Scanify — Smart Offline Document, Card &amp; QR Intelligence Suite</title>
-    <meta
-      name="description"
-      content="Scanify is a high-speed, 100% on-device visual scanner &amp; document intelligence suite: Dual-side Visiting Card OCR, ID Card to A4 PDF Merger, Custom QR Code Studio, Receipt &amp; Food Lab."
-    />
-    <link rel="icon" type="image/png" href="/images/scanify-logo.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scanify — Visual Intelligence &amp; Document OS</title>
+  <meta name="description" content="Scanify: 100% on-device visual scanner, dual-side card OCR, ID to A4 PDF merger, Custom QR Studio, receipt parser &amp; food truth lab." />
+  <link rel="icon" type="image/png" href="public/images/scanify-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Ambient Background Grid & Glow -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow glow-1" aria-hidden="true"></div>
+  <div class="bg-glow glow-2" aria-hidden="true"></div>
+
+  <!-- Floating Pill Dock Navigation -->
+  <header class="dock-wrap">
+    <nav class="dock-nav" id="dockNav">
+      <a href="#top" class="dock-brand">
+        <img src="public/images/scanify-logo.png" alt="Scanify" class="dock-logo" />
+        <span>SCANIFY</span>
+      </a>
+
+      <div class="dock-links" id="dockLinks">
+        <a href="#workbench" class="dock-link">Studio</a>
+        <a href="#tools" class="dock-link">11 Tools</a>
+        <a href="#pipeline" class="dock-link">Engine</a>
+        <a href="#download" class="dock-link">Download</a>
+      </div>
+
+      <div class="dock-right">
+        <span class="mono-tag" style="font-size:0.66rem; opacity:0.85;">WEB v<span data-web-version>1.0.0</span></span>
+        <span class="status-chip">
+          <span class="status-dot"></span>
+          OFFLINE AI
+        </span>
+        <button class="dock-burger" id="dockBurger" aria-label="Menu">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="shell">
+    <!-- ================================================================
+         1. ASYMMETRIC BENTO HERO
+         ================================================================ -->
+    <section class="bento-hero">
+      <!-- Main Hero Tile -->
+      <div class="bento-tile tile-main">
+        <div class="tile-top-row">
+          <span class="mono-tag">COM.WEMAKEPDF.SCANIFY // V1.0.3</span>
+          <span class="pill-live">60FPS ML KIT</span>
+        </div>
+
+        <h1 class="hero-headline">
+          Scan Anything.<br />
+          <span class="neon-text">Leave Zero Trace.</span>
+        </h1>
+
+        <p class="hero-copy">
+          An all-in-one visual intelligence suite engineered in Flutter. Extract dual-side business cards to Excel, merge Aadhaar &amp; PAN into A4 PDFs, craft gradient QR codes, and decode food labels — 100% on-device.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#workbench" class="btn-neon">Launch Web Studio</a>
+          <a href="#tools" class="btn-glass">Browse 11 Tools</a>
+        </div>
+      </div>
+
+      <!-- Scanner Preview Tile with Animated Laser -->
+      <div class="bento-tile tile-scanner">
+        <div class="scanner-frame">
+          <img src="public/images/scanify-feature.png" alt="Scanify App Preview" class="scanner-img" />
+          <div class="laser-line" aria-hidden="true"></div>
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+        </div>
+        <div class="scanner-caption">
+          <span class="mono-tag">LIVE VISION HUD</span>
+          <span>On-Device OCR &amp; Barcode Matrix</span>
+        </div>
+      </div>
+
+      <!-- Telemetry Tile 1: Tools Count -->
+      <div class="bento-tile tile-stat">
+        <span class="stat-label">ACTIVE MODULES</span>
+        <div class="stat-big">11</div>
+        <p class="stat-note">Cards, QR Studio, Receipts, Food Truth &amp; PDF Merger</p>
+      </div>
+
+      <!-- Telemetry Tile 2: Privacy -->
+      <div class="bento-tile tile-stat accent-emerald">
+        <span class="stat-label">CLOUD UPLOADS</span>
+        <div class="stat-big">0%</div>
+        <p class="stat-note">Encrypted local Hive vault. Zero ads, zero tracking.</p>
+      </div>
+
+      <!-- Telemetry Tile 3: Rotating Spotlight -->
+      <div class="bento-tile tile-spotlight" id="spotlightTile">
+        <span class="stat-label">ENGINE SPOTLIGHT</span>
+        <div class="spotlight-name" id="spotlightName">Dual-Side Card OCR</div>
+        <div class="spotlight-sub" id="spotlightSub">Instant .xlsx &amp; .csv export</div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         2. SPLIT-SCREEN INTERACTIVE WORKBENCH
+         ================================================================ -->
+    <section class="workbench-section" id="workbench">
+      <div class="section-head">
+        <span class="mono-tag">INTERACTIVE WEB WORKBENCH</span>
+        <h2>Test Core Scanify Tools Live</h2>
+      </div>
+
+      <div class="workbench-shell">
+        <!-- Left Vertical App Rail -->
+        <aside class="workbench-rail" id="workbenchRail">
+          <button class="rail-btn active" data-pane="pane-id">
+            <span class="rail-num">01</span>
+            <div>
+              <strong>ID to A4 PDF</strong>
+              <small>Front &amp; Back Merger</small>
+            </div>
+          </button>
+          <button class="rail-btn" data-pane="pane-qr">
+            <span class="rail-num">02</span>
+            <div>
+              <strong>Custom QR Studio</strong>
+              <small>Gradients &amp; PNG Export</small>
+            </div>
+          </button>
+          <button class="rail-btn" data-pane="pane-ocr">
+            <span class="rail-num">03</span>
+            <div>
+              <strong>Card OCR &amp; CSV</strong>
+              <small>Extract &amp; Export</small>
+            </div>
+          </button>
+        </aside>
+
+        <!-- Right Interactive Stage -->
+        <div class="workbench-stage">
+          <!-- Pane 1: ID Card Merger -->
+          <div class="stage-pane active" id="pane-id">
+            <div class="pane-split">
+              <div class="pane-controls">
+                <h3>ID Card to A4 PDF Merger</h3>
+                <p class="pane-desc">Upload Aadhaar, PAN, or Voter ID sides (or load sample) and print a clean official A4 PDF.</p>
+
+                <div class="drop-pair">
+                  <label class="drop-zone">
+                    <input type="file" id="idFrontInput" accept="image/*" hidden />
+                    <strong>+ Front Side</strong>
+                    <span id="idFrontName">Select image</span>
+                  </label>
+                  <label class="drop-zone">
+                    <input type="file" id="idBackInput" accept="image/*" hidden />
+                    <strong>+ Back Side</strong>
+                    <span id="idBackName">Select image</span>
+                  </label>
+                </div>
+
+                <label class="check-row">
+                  <input type="checkbox" id="officialModeToggle" checked />
+                  <span>Official Clean Mode (Remove Watermark)</span>
+                </label>
+
+                <div class="pane-actions">
+                  <button class="btn-glass btn-sm" id="loadSampleIdBtn">Load Sample ID</button>
+                  <button class="btn-neon btn-sm" id="printA4Btn">Print / Save A4 PDF</button>
+                </div>
+              </div>
+
+              <div class="a4-stage">
+                <div class="a4-paper" id="a4Sheet">
+                  <div class="a4-top" id="a4Header">
+                    <span>SCANIFY • OFFICIAL COPY</span>
+                    <span>A4 300DPI</span>
+                  </div>
+                  <div class="a4-slot" id="a4FrontSlot">FRONT SIDE</div>
+                  <div class="a4-slot" id="a4BackSlot">BACK SIDE</div>
+                  <div class="a4-foot" id="a4Watermark">Generated by Scanify</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pane 2: Custom QR Studio -->
+          <div class="stage-pane" id="pane-qr">
+            <div class="pane-split">
+              <div class="pane-controls">
+                <h3>Custom QR Code Studio</h3>
+                <p class="pane-desc">Generate dual-gradient QR codes for UPI, WiFi, URLs, or WhatsApp and export PNG.</p>
+
+                <div class="field">
+                  <label for="qrPresetSelect">Preset</label>
+                  <select id="qrPresetSelect" class="dark-input">
+                    <option value="https://wemakepdf.com">Website (wemakepdf.com)</option>
+                    <option value="upi://pay?pa=scanify@upi&pn=Scanify&cu=INR">UPI Payment</option>
+                    <option value="WIFI:T:WPA;S:ScanifyOffice;P:Secure2026;;">WiFi Network</option>
+                    <option value="https://wa.me/919876543210">WhatsApp Chat</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="qrTextInput">Content</label>
+                  <input type="text" id="qrTextInput" class="dark-input" value="https://wemakepdf.com" />
+                </div>
+
+                <div class="triple-row">
+                  <div class="field">
+                    <label for="qrColor1">Start</label>
+                    <input type="color" id="qrColor1" value="#3B82F6" class="dark-color" />
+                  </div>
+                  <div class="field">
+                    <label for="qrColor2">End</label>
+                    <input type="color" id="qrColor2" value="#06B6D4" class="dark-color" />
+                  </div>
+                  <div class="field">
+                    <label for="qrDotStyle">Dots</label>
+                    <select id="qrDotStyle" class="dark-input">
+                      <option value="rounded">Rounded</option>
+                      <option value="square">Square</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="pane-actions">
+                  <button class="btn-neon btn-sm" id="downloadQrBtn">Download PNG</button>
+                </div>
+              </div>
+
+              <div class="qr-stage">
+                <canvas id="qrCanvas" width="260" height="260"></canvas>
+                <span class="mono-tag" id="qrCaption">https://wemakepdf.com</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pane 3: Visiting Card OCR -->
+          <div class="stage-pane" id="pane-ocr">
+            <div class="pane-split">
+              <div class="pane-controls">
+                <h3>Visiting Card OCR &amp; Vault</h3>
+                <p class="pane-desc">Switch sample cards to preview on-device field extraction and instant CSV export.</p>
+
+                <div class="chip-row">
+                  <button class="dark-chip active" data-sample="0">Tech Founder</button>
+                  <button class="dark-chip" data-sample="1">Creative Studio</button>
+                </div>
+
+                <div class="holo-card" id="businessCardMockup"></div>
+
+                <div class="pane-actions">
+                  <button class="btn-neon btn-sm" id="exportCsvBtn">Download .CSV</button>
+                  <a href="#" id="whatsappTestLink" target="_blank" rel="noopener" class="btn-glass btn-sm">1-Tap WhatsApp</a>
+                </div>
+              </div>
+
+              <div class="ocr-terminal">
+                <div class="terminal-bar">
+                  <span class="mono-tag">MLKIT_OCR_OUTPUT.JSON</span>
+                  <span class="pill-live">99.2%</span>
+                </div>
+                <div id="ocrFieldsOutput" class="terminal-body"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         3. BENTO MATRIX: ALL 11 TOOLS
+         ================================================================ -->
+    <section class="tools-section" id="tools">
+      <div class="section-head split-head">
+        <div>
+          <span class="mono-tag">COMPLETE TOOLKIT // 11 MODULES</span>
+          <h2>Inside Scanify Mobile App</h2>
+        </div>
+        <div class="filter-pills" id="toolFilters">
+          <button class="f-pill active" data-filter="all">All (11)</button>
+          <button class="f-pill" data-filter="cards">Cards</button>
+          <button class="f-pill" data-filter="qr-pdf">QR &amp; PDF</button>
+          <button class="f-pill" data-filter="health">Health &amp; Bills</button>
+          <button class="f-pill" data-filter="vault">Vault</button>
+        </div>
+      </div>
+
+      <div class="bento-tools-grid" id="toolsGrid"></div>
+    </section>
+
+    <!-- ================================================================
+         4. 4-STAGE ARCHITECTURE PIPELINE
+         ================================================================ -->
+    <section class="pipeline-section" id="pipeline">
+      <div class="section-head">
+        <span class="mono-tag">UNDER THE HOOD</span>
+        <h2>How Scanify Processes Data Offline</h2>
+      </div>
+
+      <div class="pipeline-grid" id="pipelineGrid"></div>
+    </section>
+
+    <!-- ================================================================
+         5. HOW TO DOWNLOAD (INDUS APPSTORE & PHONEPE APPSTORE)
+         ================================================================ -->
+    <section class="download-steps-section" id="download">
+      <div class="indus-banner">
+        <div class="indus-top">
+          <div>
+            <span class="mono-tag">OFFICIAL ANDROID DISTRIBUTION</span>
+            <h2>How to Download Scanify</h2>
+            <p class="indus-note">
+              Scanify is available on both <strong>Indus Appstore</strong> and <strong>PhonePe Appstore</strong>. Follow these 4 quick steps to install:
+            </p>
+          </div>
+          <span class="indus-badge">INDUS APPSTORE &amp; PHONEPE APPSTORE</span>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">STEP 01</span>
+            <h3>Open Appstore</h3>
+            <p>Open <strong>Indus Appstore</strong> (<code>indusappstore.com</code>) or <strong>PhonePe Appstore</strong> on your Android phone.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 02</span>
+            <h3>Search "Scanify"</h3>
+            <p>Type <strong>Scanify</strong> in the search bar and select <em>Scanify - Document &amp; Card Scanner</em> by We Make PDF Team.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 03</span>
+            <h3>Verify &amp; Tap Install</h3>
+            <p>Confirm package <code>com.wemakepdf.scanify</code> (v1.0.3) and tap <strong>Install</strong>.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 04</span>
+            <h3>Start Scanning Offline</h3>
+            <p>Launch Scanify — all 11 tools run 100% on-device with zero login and zero ads.</p>
+          </div>
+        </div>
+
+        <div class="indus-actions">
+          <a href="https://www.indusappstore.com/" target="_blank" rel="noopener" class="btn-neon">Get on Indus Appstore</a>
+          <a href="https://www.indusappstore.com/" target="_blank" rel="noopener" class="btn-glass">PhonePe Appstore</a>
+          <a href="https://wemakepdf.com" target="_blank" rel="noopener" class="btn-glass">Visit WeMakePDF.com</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         6. GIANT-TYPE FOOTER
+         ================================================================ -->
+    <footer class="mega-footer">
+      <div class="footer-cta-box">
+        <div>
+          <span class="mono-tag">ANDROID RELEASE // BUILD 4</span>
+          <h2 class="mega-title">Ready for 60fps<br />Offline Scanning?</h2>
+        </div>
+        <div class="footer-cta-actions">
+          <a href="https://wemakepdf.com" target="_blank" rel="noopener" class="btn-neon">Open WeMakePDF.com</a>
+          <a href="mailto:support@wemakepdf.com" class="btn-glass">support@wemakepdf.com</a>
+        </div>
+      </div>
+
+      <div class="footer-meta-bar">
+        <span>App v<span data-app-version>1.0.3</span> (com.wemakepdf.scanify)</span>
+        <span>Website v<span data-web-version>1.0.0</span> (<span data-web-updated>Dec 2026</span>)</span>
+        <span>Built by We Make PDF Team • Pure HTML/CSS/JS</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Glassmorphic Tool Detail Modal -->
+  <div class="modal-overlay" id="toolModal" aria-hidden="true">
+    <div class="modal-glass" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-x" id="modalClose" aria-label="Close">&times;</button>
+      <span class="mono-tag" id="modalBadge">MODULE</span>
+      <h3 id="modalTitle">Tool</h3>
+      <p id="modalDesc" class="modal-sub"></p>
+      <ul id="modalBullets" class="modal-list"></ul>
+      <button class="btn-neon btn-sm" id="modalActionBtn">Done</button>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
 </html>
