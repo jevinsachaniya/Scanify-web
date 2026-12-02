@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initQrStudioDemo();
   initCardOcrDemo();
   initModal();
+  initWelcomeModal();
 });
 
 /* ==========================================================================
@@ -386,4 +387,46 @@ function initModal() {
   actionBtn.addEventListener('click', close);
   overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+}
+
+/* ==========================================================================
+   10. Welcome Dialogue (When arriving via ?ref=wemakepdf)
+   ========================================================================== */
+function initWelcomeModal() {
+  const overlay = document.getElementById('welcomeModal');
+  if (!overlay) return;
+
+  const closeBtn = document.getElementById('welcomeClose');
+  const continueBtn = document.getElementById('welcomeContinueBtn');
+
+  const params = new URLSearchParams(window.location.search);
+  const isFromWeMakePdf =
+    params.get('ref') === 'wemakepdf' ||
+    document.referrer.toLowerCase().includes('wemakepdf.com');
+
+  const alreadySeen = sessionStorage.getItem('scanify_welcome_seen') === '1';
+
+  if (isFromWeMakePdf && !alreadySeen) {
+    setTimeout(() => {
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden', 'false');
+    }, 250);
+  }
+
+  const closeWelcome = () => {
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+    sessionStorage.setItem('scanify_welcome_seen', '1');
+  };
+
+  if (closeBtn) closeBtn.addEventListener('click', closeWelcome);
+  if (continueBtn) continueBtn.addEventListener('click', closeWelcome);
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) closeWelcome();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && overlay.classList.contains('open')) {
+      closeWelcome();
+    }
+  });
 }

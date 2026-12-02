@@ -2,7 +2,7 @@
 // WEBSITE VERSION & CONFIG — Update here whenever you release a site update!
 // ============================================================================
 const WEBSITE_CONFIG = {
-  websiteVersion: '1.0.0',
+  websiteVersion: '1.0.1',
   websiteUpdated: 'Dec 2026',
   appVersion: '1.0.3',
 };
